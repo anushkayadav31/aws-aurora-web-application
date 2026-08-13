@@ -2,210 +2,188 @@
 
 This project demonstrates how to deploy a dynamic PHP web application on an Amazon EC2 instance and connect it to an Amazon Aurora MySQL database.
 
-The web application runs on Apache + PHP on EC2, while application data is stored and managed in an Aurora MySQL database within the same VPC.
+The web application runs on Apache and PHP on EC2, while application data is stored in an Aurora MySQL database.
 
-The project also demonstrates how Security Groups control communication between the EC2 web server and Aurora database.
+The EC2 instance and Aurora database are placed within the same VPC, with Security Groups controlling communication between the web server and database.
 
 🏗️ Architecture
-                         INTERNET
-                             │
-                         HTTP :80
-                             │
-                             ▼
-                  ┌──────────────────┐
-                  │       EC2        │
-                  │                  │
-                  │  Apache + PHP    │
-                  │ Web Application  │
-                  └────────┬─────────┘
-                           │
-                       MySQL :3306
-                           │
-                           ▼
-                  ┌──────────────────┐
-                  │   Aurora MySQL   │
-                  │                  │
-                  │ Database: webapp │
-                  │                  │
-                  │ ┌──────────────┐ │
-                  │ │    users     │ │
-                  │ │   students   │ │
-                  │ └──────────────┘ │
-                  └──────────────────┘
 
-                         SAME VPC
+Internet
+↓
+HTTP :80
+↓
+EC2
+Apache + PHP
+Web Application
+↓
+MySQL :3306
+↓
+Aurora MySQL
+Database: webapp
+Tables: users, students
 
-                 SG-Web → SG-Aurora :3306
+Same VPC
+
+SG-Web → SG-Aurora :3306
+
 ☁️ AWS Services & Technologies Used
-Amazon EC2 — Hosts the web application
-Amazon Aurora MySQL — Stores application data
-Amazon VPC — Provides network isolation
-Security Groups — Controls inbound and outbound traffic
-Apache — Web server
-PHP — Server-side programming
-MySQL/MariaDB Client — Database connectivity
+Amazon EC2
+Amazon Aurora MySQL
+Amazon VPC
+Security Groups
+Apache
+PHP
+MySQL/MariaDB Client
+
 🔧 Project Implementation
-1. Launch EC2 Instance
+1. Launched an EC2 Instance
 
-An EC2 instance was launched to host the web application.
+An EC2 instance was launched to host the PHP web application.
 
-The instance was configured with the required network and security settings.
+2. Created an EC2 Security Group
 
-2. Install Apache
+A security group was configured to allow HTTP traffic on port 80 and SSH access for administration.
+
+3. Connected to EC2 Using SSH
+
+The EC2 instance was accessed securely through SSH.
+
+4. Installed Apache
 
 Apache was installed and configured as the web server.
 
-sudo dnf install httpd -y
+5. Tested Apache
 
-Apache was then started and enabled:
+The Apache server was tested by accessing the EC2 public IP address and verifying that the web server was working.
 
-sudo systemctl start httpd
-sudo systemctl enable httpd
-3. Install PHP and MySQL Support
+6. Installed PHP
 
-PHP and the required MySQL connectivity package were installed.
+PHP and the required packages for connecting PHP with MySQL were installed on EC2.
 
-PHP was used to create the dynamic web application and communicate with Aurora MySQL.
+7. Created a PHP Test Page
 
-4. Configure EC2 Security Group
+A PHP test page was created to verify that PHP was working correctly with Apache.
 
-The EC2 security group was configured to allow HTTP traffic:
+8. Created Aurora MySQL
 
-HTTP
-Port: 80
-Source: 0.0.0.0/0
+An Amazon Aurora MySQL database was created to store the application's data.
 
-This allows users to access the web application through the EC2 public IP.
+9. Created MySQL Security Group
 
-5. Create Aurora MySQL Database
+A database security group was configured to allow MySQL traffic on port 3306 from the EC2 security group.
 
-An Aurora MySQL database was created in the same VPC.
+This allows EC2 to communicate with Aurora without exposing the database directly to the internet.
 
-Database:
+10. Retrieved the Aurora Endpoint
 
-webapp
+The Aurora endpoint was obtained for establishing the database connection from EC2.
 
-Tables:
+11. Installed MySQL Client and Connected EC2 to Aurora
+
+The MySQL client was installed on EC2 and used to establish a connection with the Aurora MySQL database.
+
+The connection was made using the Aurora endpoint and MySQL port 3306.
+
+12. Created Database and Tables
+
+A database named webapp was created.
+
+The database contains the following tables:
 
 users
 students
-6. Configure Aurora Security Group
 
-The Aurora security group was configured to allow MySQL traffic from the EC2 security group.
+The students table was used to store student information such as ID, name, email, and course.
 
-Type: MySQL/Aurora
-Port: 3306
-Source: SG-Web
+13. Tested Database Insertion
 
-This allows the EC2 instance to communicate with Aurora without opening the database directly to the internet.
+Data was inserted into the database and verified to confirm that the web application and Aurora database were communicating successfully.
 
-7. Connect EC2 to Aurora
+🔐 Security Configuration
 
-The Aurora database was accessed from the EC2 instance using the Aurora endpoint:
+The project uses separate Security Groups for the web server and database.
 
-mysql -h YOUR-AURORA-ENDPOINT -u admin -p
+EC2 Security Group:
 
-The webapp database was then selected:
+SSH — Port 22
+HTTP — Port 80
 
-USE webapp;
-8. Create Database Tables
+Aurora Security Group:
 
-The application database contains:
+MySQL/Aurora — Port 3306
+Source — EC2 Security Group
 
-webapp
-├── users
-└── students
+This configuration allows database access only from the EC2 web server.
 
-The students table stores student information such as:
-
-id
-name
-email
-course
-9. Create PHP Web Application
-
-A PHP application was created under the Apache web directory:
-
-/var/www/html/index.php
-
-The PHP application connects to Aurora using MySQLi.
-
-The application can retrieve and display data stored in the Aurora database.
-
-10. Test the Web Application
-
-The application was accessed through the EC2 public IP:
-
-http://EC2-PUBLIC-IP/
+🧪 Testing
 
 The application was tested by:
 
-Loading the webpage
-Connecting to the Aurora database
-Retrieving student data
-Displaying database records
-Verifying that the EC2-to-Aurora connection works successfully
-🧪 Troubleshooting
+Accessing the web application through the EC2 public IP
+Verifying that Apache was running
+Verifying that PHP was working
+Connecting EC2 to Aurora MySQL
+Accessing the webapp database
+Checking the users and students tables
+Inserting data into the database
+Displaying database records through the web application
 
-During implementation, several issues were encountered and resolved, including:
-
-Apache web server configuration
-EC2 connectivity
-Aurora security-group configuration
-Database/table availability
-PHP HTTP 500 errors
-SQL query errors
-Missing database columns
-PHP-to-Aurora connectivity
-
-These troubleshooting steps helped verify each layer of the application architecture.
 
 📸 Screenshots
-Architecture Diagram
+1. EC2 Setup
+Launched EC2 Instance
 
-EC2 Instance
+Created EC2 Security Group
 
-Security Groups
+Connected to EC2 Using SSH
 
-Aurora Database
+2. Web Server Configuration
+Installed Apache
 
-Database Tables
+Tested Apache
 
-Working Web Application
+Installed PHP
 
-Application Testing
+Created PHP Test Page
 
+3. Aurora MySQL Setup
+Created Aurora MySQL
+
+Created MySQL Security Group
+
+Aurora Endpoint
+
+4. EC2–Aurora Connectivity
+Installed MySQL Client and Connected EC2 to Aurora
+
+5. Database Configuration and Testing
+Created Database and Table
+
+Tested Database Insertion
 🔑 Key Learnings
-Learned how to deploy a web application on Amazon EC2
-Configured Apache as a web server
-Used PHP for server-side application development
-Connected PHP to Amazon Aurora MySQL
-Learned EC2-to-Aurora networking
-Configured Security Groups for controlled database access
-Created and managed MySQL databases and tables
-Tested database connectivity from EC2
-Troubleshot PHP and SQL errors
-Understood the architecture of a basic AWS web application
+Learned how to deploy a PHP web application on Amazon EC2.
+Configured Apache as a web server.
+Installed and configured PHP.
+Connected a PHP application to Amazon Aurora MySQL.
+Learned EC2-to-Aurora networking.
+Configured Security Groups for controlled database access.
+Created and managed MySQL databases and tables.
+Performed database insertion and retrieval.
+Troubleshot PHP, MySQL, and connectivity issues.
+Understood the architecture of a basic AWS web application.
+📊 Project Flow
 
-📊 Project Architecture Flow
-User
- │
- │ HTTP :80
- ▼
-EC2
- │
- │ Apache + PHP
- │
- │ MySQL :3306
- ▼
-Aurora MySQL
- │
- ▼
-webapp
- ├── users
- └── students
+
+Internet → EC2 → Apache + PHP → Aurora MySQL
+
+EC2 Security Group → Aurora Security Group → MySQL :3306
+
+Database: webapp
+
+Tables: users, students
+
 ✅ Project Status
 
 Completed
 
-The PHP web application was successfully deployed on Amazon EC2 and connected to an Amazon Aurora MySQL database.
+The PHP web application was successfully deployed on Amazon EC2 and connected to Amazon Aurora MySQL.
