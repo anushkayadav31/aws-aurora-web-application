@@ -45,7 +45,9 @@ The objective of this practical was to understand and implement:
 
 ## 🏗️ Architecture
 
-![AWS Architecture](architecture/architecture-diagram.png)
+**AWS Architecture Diagram**
+
+![AWS Architecture Diagram](architecture-diagram.png)
 
 ### Architecture Flow
 
@@ -224,67 +226,61 @@ The database was hosted on Amazon Aurora MySQL, while the PHP application runnin
 
 ## 📸 Screenshots
 
-### 1. EC2 Setup
+**1. EC2 Instance Launched**
 
-**Launched EC2 Instance**
+![EC2 Instance Launched](Screenshots%201/01-launched-ec2-instance.png)
 
-![Launched EC2 Instance](screenshots/01-launched-ec2-instance.png)
+**2. EC2 Security Group Created**
 
-**Created EC2 Security Group**
+![EC2 Security Group Created](Screenshots%201/02-%20created-ec2-security-group.png)
 
-![Created EC2 Security Group](screenshots/02-%20created-ec2-security-group.png)
+**3. EC2 Instance Connected via SSH**
 
-**Connected to EC2 Using SSH**
+![SSH into EC2 Instance](Screenshots%201/03-ssh-into-ec2-instance.png)
 
-![SSH into EC2 Instance](screenshots/03-ssh-into-ec2-instance.png)
+**4. Apache Installed**
 
-### 2. Web Server Configuration
+![Apache Installed](Screenshots%201/04-installed-apache.png)
 
-**Installed Apache**
+**5. Apache Web Server Tested**
 
-![Installed Apache](screenshots/04-installed-apache.png)
+![Apache Tested](Screenshots%201/05-tested-apache.png)
 
-**Tested Apache**
+**6. PHP Installed**
 
-![Tested Apache](screenshots/05-tested-apache.png)
+![PHP Installed](Screenshots%201/06-installed-php.png)
 
-**Installed PHP**
+**7. PHP Test Page Created**
 
-![Installed PHP](screenshots/06-installed-php.png)
+![PHP Test Page](Screenshots%201/07-created-php-test-page.png)
 
-**Created PHP Test Page**
+**8. Aurora MySQL Created**
 
-![Created PHP Test Page](screenshots/07-created-php-test-page.png)
+![Aurora MySQL Created](Screenshots%201/08-created-aurora-mysql.png)
 
-### 3. Aurora MySQL Setup
+**9. MySQL Security Group Created**
 
-**Created Aurora MySQL**
+![MySQL Security Group](Screenshots%201/09-created-mysql-security-group.png)
 
-![Created Aurora MySQL](screenshots/08-created-aurora-mysql.png)
+**10. Aurora Endpoint Retrieved**
 
-**Created MySQL Security Group**
+![Aurora Endpoint](Screenshots%201/10-aurora-endpoint.png)
 
-![Created MySQL Security Group](screenshots/09-created-mysql-security-group.png)
+**11. MySQL Client Installed and EC2 Connected to Aurora**
 
-**Retrieved Aurora Endpoint**
+![MySQL Client and Aurora Connection](Screenshots%201/11-installed-mysql-client-and-connected-ec2.png)
 
-![Aurora Endpoint](screenshots/10-aurora-endpoint.png)
+**12. Database and Table Created**
 
-### 4. EC2–Aurora Connectivity
+![Database and Table](Screenshots%201/12-created-database-and-table.png)
 
-**Installed MySQL Client and Connected EC2 to Aurora**
+**13. Database Insertion Tested**
 
-![MySQL Client and EC2 Aurora Connection](screenshots/11-installed-mysql-client-and-connected-ec2.png)
+![Database Insertion Tested](Screenshots%201/13-tested-database-insertion.png)
 
-### 5. Database Configuration & Testing
 
-**Created Database and Table**
 
-![Created Database and Table](screenshots/12-created-database-and-table.png)
 
-**Tested Database Insertion**
-
-![Tested Database Insertion](screenshots/13-tested-database-insertion.png)
 
 ---
 
